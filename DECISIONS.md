@@ -18,8 +18,8 @@ Grund: Das offizielle `cap-web:latest` stand auf dem Build vom 2026-11-16, ohne 
 Quelle: Chat 2026-12-15
 
 ## 2026-12-15 – Meeting-Transkripte direkt über AssemblyAI
-Entscheidung: Cloud-Transkription für Cap Notes ist an, sobald `ASSEMBLY_API_KEY` gesetzt ist. Sprecher-Labels werden pro Clip angefordert, ohne Caps private Session-Felder.
-Grund: Upstream erlaubt nur Caps eigenen Sprachdienst. Die Desktop-App führt Buchstaben pro Clip selbst zusammen (`Voices::farm_clip`).
+Entscheidung: Cloud-Transkription für Cap Notes ist an, sobald `ASSEMBLY_API_KEY` gesetzt ist. Sprecher ordnet die Desktop-App lokal zu; AssemblyAIs Labels werden nicht angefordert.
+Grund: Upstream erlaubt nur Caps eigenen Sprachdienst. AssemblyAI vergibt Buchstaben pro Clip neu, und jedes Label schaltet die lokale Analyse über das ganze Meeting ab (`Voices::finish`).
 Quelle: Chat 2026-12-15
 
 ## 2026-12-15 – Absendername per RESEND_FROM_NAME

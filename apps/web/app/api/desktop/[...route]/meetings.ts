@@ -388,19 +388,16 @@ async function transcribeClip(
 ): Promise<TranscribeResult> {
 	const client = createAssemblyAIClient();
 	// Cap's speech service keeps one speaker state per session, namespaced by
-	// user so sessions never mix. AssemblyAI itself has no such fields: its
-	// letters start over with every clip, which the desktop app matches up.
+	// user so sessions never mix. AssemblyAI's letters start over with every
+	// clip, and any letter makes the desktop app skip its own speaker pass over
+	// the whole meeting, so none are asked for there.
 	const options = {
 		...getAssemblyAITranscriptionOptions(query.language),
-		...(query.speakers
+		...(query.speakers && isCapSpeechService(serverEnv().ASSEMBLY_BASE_URL)
 			? {
 					speaker_labels: true,
-					...(isCapSpeechService(serverEnv().ASSEMBLY_BASE_URL)
-						? {
-								cap_speaker_session: `${userId}:${query.speakers.session}`,
-								cap_speaker_seq: query.speakers.seq,
-							}
-						: {}),
+					cap_speaker_session: `${userId}:${query.speakers.session}`,
+					cap_speaker_seq: query.speakers.seq,
 				}
 			: {}),
 	} as ReturnType<typeof getAssemblyAITranscriptionOptions>;
