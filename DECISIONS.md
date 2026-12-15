@@ -1,0 +1,28 @@
+# Decisions
+
+<!--
+Datiert, append-only, neueste oben. Alte Einträge nie ändern oder löschen;
+eine Revision ist ein neuer Eintrag mit "Ersetzt:".
+Vor Analyse und Grilling lesen; widerspricht etwas einem Eintrag: nachfragen, ob er noch gilt.
+
+## YYYY-MM-DD – Kurztitel
+Entscheidung: …
+Grund: …
+Quelle: <Spec-/Plan-Pfad oder "Chat YYYY-MM-DD">
+Ersetzt: YYYY-MM-DD – <Titel>   (nur bei Revision)
+-->
+
+## 2026-12-15 – Eigener Fork statt offizieller Images
+Entscheidung: Öffentlicher Fork; Branch `selfhost` auf Basis des Release-Tags `cap-v0.7.1`, amd64-Images per GitHub Actions nach GHCR.
+Grund: Das offizielle `cap-web:latest` stand auf dem Build vom 2026-11-16, ohne die Server-Endpunkte für Cap Notes. Öffentlich wegen AGPL (Quellcode für Nutzer über das Netz).
+Quelle: Chat 2026-12-15
+
+## 2026-12-15 – Meeting-Transkripte direkt über AssemblyAI
+Entscheidung: Cloud-Transkription für Cap Notes ist an, sobald `ASSEMBLY_API_KEY` gesetzt ist. Sprecher-Labels werden pro Clip angefordert, ohne Caps private Session-Felder.
+Grund: Upstream erlaubt nur Caps eigenen Sprachdienst. Die Desktop-App führt Buchstaben pro Clip selbst zusammen (`Voices::farm_clip`).
+Quelle: Chat 2026-12-15
+
+## 2026-12-15 – Absendername per RESEND_FROM_NAME
+Entscheidung: Optionale Variable statt eines `sed`-Patches auf den gebauten Server-Dateien.
+Grund: Der Patch brach still, sobald Cap den Absender-Code änderte.
+Quelle: Chat 2026-12-15

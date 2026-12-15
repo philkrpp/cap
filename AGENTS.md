@@ -1,5 +1,12 @@
 # Repository Guidelines
 
+## This fork (philkrpp/cap)
+
+- Branch `selfhost` = upstream release tag + our commits. `main` mirrors upstream; never commit there.
+- Update: `git fetch upstream --tags`, then `git merge <newest cap-v* tag>` into `selfhost`, run the touched web tests, push. `.github/workflows/selfhost-images.yml` builds amd64 images for GHCR; the job summary shows the digests to pin.
+- Our changes: Cap Notes cloud transcription works with AssemblyAI directly, and `RESEND_FROM_NAME` names the sender. Why: `DECISIONS.md`.
+- This repository is public: no hostnames, infrastructure details or secrets. Deployment lives in the private infrastructure repository.
+
 ## Pre-Generation Invariants (read BEFORE writing any code)
 
 These rules are enforced by CI (`cargo clippy -D warnings`, Biome). Fixing them afterwards is wasted effort — emit code in the correct shape the FIRST time. Every CI failure caused by one of these rules means the agent didn't read this section.
