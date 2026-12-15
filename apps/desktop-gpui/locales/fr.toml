@@ -261,6 +261,10 @@ label = "Capturer les frappes au clavier"
 description = "Restaure automatiquement l'encoche pour les nouveaux enregistrements d'écran et de zone lorsque la région sélectionnée contient toute l'encoche. Les écrans externes, les zones partielles et les enregistrements de fenêtre ne sont pas modifiés. Chaque enregistrement peut remplacer ce réglage dans l'éditeur."
 label = "Afficher l'encoche du MacBook dans les enregistrements d'écran"
 
+[settings.general.recording.dim_outside_area]
+description = "Le reste de l'écran reste sombre pendant l'enregistrement d'une zone. Sinon, seul un cadre fin délimite la zone. Aucun des deux n'apparaît dans la vidéo."
+label = "Assombrir l'écran autour de la zone enregistrée"
+
 [settings.general.recording.keep_drawings]
 description = "Les dessins restent jusqu'à ce que vous les effaciez. Sinon, chacun s'estompe quelques secondes après avoir été tracé."
 label = "Garder les dessins à l'écran"

@@ -4710,6 +4710,25 @@ impl SettingsWindow {
             )
         });
 
+        let dim_outside_area = cfg!(any(target_os = "macos", windows)).then(|| {
+            self.setting_row(
+                tr::settings::general::recording::dim_outside_area::label(),
+                Some(tr::settings::general::recording::dim_outside_area::description()),
+                self.toggle(
+                    "dim-outside-area",
+                    tr::settings::general::recording::dim_outside_area::label(),
+                    settings.dim_outside_area,
+                    cx,
+                    |this, cx| {
+                        this.settings.dim_outside_area = !this.settings.dim_outside_area;
+                        let value = this.settings.dim_outside_area;
+                        this.write_bool(store::DIM_OUTSIDE_AREA_KEY, value, cx);
+                    },
+                )
+                .into_any_element(),
+            )
+        });
+
         self.section(
             tr::settings::general::recording::title(),
             Some(tr::settings::general::recording::description()),
@@ -4984,6 +5003,10 @@ impl SettingsWindow {
                     rows
                 })
                 .when_some(keep_drawings, |card, row| {
+                    card.child(ui::Card::settings_divider(&self.theme))
+                        .child(row)
+                })
+                .when_some(dim_outside_area, |card, row| {
                     card.child(ui::Card::settings_divider(&self.theme))
                         .child(row)
                 })

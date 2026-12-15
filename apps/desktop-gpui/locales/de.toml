@@ -261,6 +261,10 @@ label = "Tastenanschläge aufzeichnen"
 description = "Stellt die Notch bei neuen Bildschirm- und Bereichsaufnahmen automatisch wieder her, wenn der ausgewählte Bereich die gesamte Notch enthält. Externe Bildschirme, Teilbereiche und Fensteraufnahmen bleiben unverändert. Jede Aufnahme kann dies im Editor überschreiben."
 label = "MacBook-Notch in Bildschirmaufnahmen einzeichnen"
 
+[settings.general.recording.dim_outside_area]
+description = "Der übrige Bildschirm bleibt dunkel, während ein Bereich aufgenommen wird. Wenn aus, markiert nur ein dünner Rahmen den Bereich. Im Video ist beides nie zu sehen."
+label = "Bildschirm um den Aufnahmebereich abdunkeln"
+
 [settings.general.recording.keep_drawings]
 description = "Zeichnungen bleiben, bis Sie sie löschen. Wenn aus, verblasst jede einige Sekunden nach dem Zeichnen."
 label = "Zeichnungen auf dem Bildschirm behalten"

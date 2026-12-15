@@ -1915,6 +1915,10 @@ fn repaint(window: &mut Window, cx: &mut Context<OverlayWindow>) {
 /// When an overlay that moved looks at the display list a second time.
 const UNPLUG_RECHECK: Duration = Duration::from_millis(500);
 
+fn recording_leaves_screen_clear(recording_area: bool, dim_outside_area: bool) -> bool {
+    recording_area && !dim_outside_area
+}
+
 impl OverlayWindow {
     pub fn new(
         display: &scap_targets::Display,
@@ -4803,7 +4807,12 @@ impl OverlayWindow {
         // wash.
         let shot = self.screenshot_aids(cx) && !scrolling;
         let drawing_shot = shot && matches!(self.drag, Some(AreaDrag::Draw { .. }));
-        let dim: Hsla = if scrolling {
+        let dim: Hsla = if recording_leaves_screen_clear(
+            self.recording_area,
+            crate::store::dim_outside_area(),
+        ) {
+            gpui::transparent_black()
+        } else if scrolling {
             let fade = crate::scrolling_capture::picker_dim_progress();
             if fade.is_some() {
                 window.request_animation_frame();
@@ -7562,6 +7571,14 @@ mod tests {
 
     fn scrim(alpha: f32) -> Hsla {
         gpui::hsla(0., 0., 0., alpha)
+    }
+
+    #[test]
+    fn only_a_recording_area_can_leave_the_screen_clear() {
+        assert!(recording_leaves_screen_clear(true, false));
+        assert!(!recording_leaves_screen_clear(true, true));
+        assert!(!recording_leaves_screen_clear(false, false));
+        assert!(!recording_leaves_screen_clear(false, true));
     }
 
     #[test]

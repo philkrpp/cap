@@ -550,6 +550,18 @@ pub fn keep_drawings() -> bool {
         .unwrap_or(false)
 }
 
+/// Read on every overlay paint, so it goes through the cached store too.
+pub fn dim_outside_area() -> bool {
+    cached_store(&tauri_store_path())
+        .and_then(|store| {
+            store
+                .get(GENERAL_SETTINGS)
+                .and_then(Value::as_object)
+                .map(|settings| bool_at(settings, DIM_OUTSIDE_AREA_KEY, true))
+        })
+        .unwrap_or(true)
+}
+
 /// Write one key of one section, preserving every other byte of meaning in
 /// the file.
 ///
@@ -1302,6 +1314,9 @@ pub struct GeneralSettings {
     /// GPUI-only `keepDrawingsOnScreen`: strokes drawn on screen while
     /// recording stay until cleared instead of fading out.
     pub keep_drawings: bool,
+    /// GPUI-only `dimOutsideAreaWhileRecording`: the screen around an area
+    /// stays dimmed while that area records. The picker always dims.
+    pub dim_outside_area: bool,
     /// GPUI-only `streamingMode`: hide titles, emails, names and stills in
     /// what the app draws. See [`crate::streaming_mode`].
     pub streaming_mode: bool,
@@ -1351,6 +1366,7 @@ pub const EDITOR_PREVIEW_ENHANCE_KEY: &str = "editorPreviewEnhance";
 
 pub const RECORDING_MARKER_SOUND_KEY: &str = "recordingMarkerSound";
 pub const KEEP_DRAWINGS_KEY: &str = "keepDrawingsOnScreen";
+pub const DIM_OUTSIDE_AREA_KEY: &str = "dimOutsideAreaWhileRecording";
 pub const MAX_FPS_MATCH_DISPLAY_KEY: &str = "maxFpsMatchDisplay";
 pub const MATCH_DISPLAY_STORED_FPS: u32 = 240;
 
@@ -1947,6 +1963,7 @@ impl GeneralSettings {
             macbook_notch_overlay: bool_at(general, "macbookNotchOverlay", false),
             recording_marker_sound: bool_at(general, RECORDING_MARKER_SOUND_KEY, false),
             keep_drawings: bool_at(general, KEEP_DRAWINGS_KEY, false),
+            dim_outside_area: bool_at(general, DIM_OUTSIDE_AREA_KEY, true),
             streaming_mode: bool_at(general, crate::streaming_mode::STORE_KEY, false),
             max_fps: u32_at(general, "maxFps", 60),
             max_fps_match_display: bool_at(general, MAX_FPS_MATCH_DISPLAY_KEY, false),
@@ -4362,6 +4379,20 @@ mod tests {
         ));
         assert!(keep_drawings());
         assert!(GeneralSettings::load().keep_drawings);
+    }
+
+    #[test]
+    fn area_recordings_dim_their_surroundings_unless_turned_off() {
+        let _store = TempStore::new("dim-outside-area", Some(r#"{ "general_settings": {} }"#));
+        assert!(dim_outside_area());
+        assert!(GeneralSettings::load().dim_outside_area);
+        assert!(set_store_setting(
+            GENERAL_SETTINGS,
+            DIM_OUTSIDE_AREA_KEY,
+            Value::Bool(false)
+        ));
+        assert!(!dim_outside_area());
+        assert!(!GeneralSettings::load().dim_outside_area);
     }
 
     #[test]

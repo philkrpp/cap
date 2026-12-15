@@ -263,6 +263,10 @@ label = "Capture keyboard presses"
 description = "Automatically restores the notch for new screen and area recordings when the selected region contains the complete notch. External displays, partial areas, and window recordings are left alone. Each recording can override it in the editor."
 label = "Draw the MacBook notch on screen recordings"
 
+[settings.general.recording.dim_outside_area]
+description = "The rest of the screen stays dark while an area records. When off, only a thin frame marks the area. The video never shows either."
+label = "Dim the screen around a recorded area"
+
 [settings.general.recording.keep_drawings]
 description = "Drawings stay until you clear them. When off, each one fades a few seconds after you draw it."
 label = "Keep drawings on screen"

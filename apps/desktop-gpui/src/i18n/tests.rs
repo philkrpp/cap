@@ -457,6 +457,14 @@ fn english_matches_the_literals_it_replaced() {
         ),
         (tr::all_in_one::settings::title(), "Quick Capture".into()),
         (
+            tr::settings::general::recording::dim_outside_area::label(),
+            "Dim the screen around a recorded area".into(),
+        ),
+        (
+            tr::settings::general::recording::dim_outside_area::description(),
+            "The rest of the screen stays dark while an area records. When off, only a thin frame marks the area. The video never shows either.".into(),
+        ),
+        (
             tr::settings::general::recording::keep_drawings::label(),
             "Keep drawings on screen".into(),
         ),

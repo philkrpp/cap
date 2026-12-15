@@ -261,6 +261,10 @@ label = "记录键盘按键"
 description = "当所选区域包含完整的刘海时，自动在新的屏幕和区域录制中还原刘海。外接显示器、部分区域和窗口录制不受影响。每个录制都可以在编辑器中单独更改。"
 label = "在屏幕录制中绘制 MacBook 刘海"
 
+[settings.general.recording.dim_outside_area]
+description = "录制区域时，屏幕其余部分保持变暗。关闭后，仅用细边框标出区域。两者都不会出现在视频中。"
+label = "调暗录制区域周围的屏幕"
+
 [settings.general.recording.keep_drawings]
 description = "绘制内容会一直保留，直到你清除。关闭后，每笔绘制会在几秒后淡出。"
 label = "在屏幕上保留绘制内容"

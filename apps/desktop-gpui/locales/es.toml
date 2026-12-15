@@ -261,6 +261,10 @@ label = "Capturar pulsaciones de teclas"
 description = "Restaura automáticamente la muesca en las nuevas grabaciones de pantalla y de área cuando la región seleccionada incluye la muesca completa. Las pantallas externas, las áreas parciales y las grabaciones de ventana no se modifican. Cada grabación puede cambiarlo en el editor."
 label = "Dibujar la muesca del MacBook en las grabaciones de pantalla"
 
+[settings.general.recording.dim_outside_area]
+description = "El resto de la pantalla permanece oscuro mientras se graba un área. Si está desactivado, solo un marco fino señala el área. Ninguno de los dos aparece en el vídeo."
+label = "Oscurecer la pantalla alrededor del área grabada"
+
 [settings.general.recording.keep_drawings]
 description = "Los dibujos se quedan hasta que los borras. Si está desactivado, cada uno se desvanece unos segundos después de dibujarlo."
 label = "Mantener los dibujos en pantalla"
