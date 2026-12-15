@@ -12,6 +12,11 @@ Quelle: <Spec-/Plan-Pfad oder "Chat YYYY-MM-DD">
 Ersetzt: YYYY-MM-DD – <Titel>   (nur bei Revision)
 -->
 
+## 2026-12-15 – Eigene Mac-App mit Schalter für die Abdunklung
+Entscheidung: Unser Build ersetzt die offizielle App; automatische Updates sind aus, neue Versionen werden auf Zuruf gebaut. Der neue Schalter hebt die Abdunklung nur während einer Bereichsaufnahme auf, beim Auswählen bleibt sie.
+Grund: Cap bietet dafür keine Einstellung, und der Updater würde die Änderung überschreiben. Beim Auswählen hält die Abdunklung Hinweise und Bedienelemente lesbar.
+Quelle: Chat 2026-12-15
+
 ## 2026-12-15 – Eigener Fork statt offizieller Images
 Entscheidung: Öffentlicher Fork; Branch `selfhost` auf Basis des Release-Tags `cap-v0.7.1`, amd64-Images per GitHub Actions nach GHCR.
 Grund: Das offizielle `cap-web:latest` stand auf dem Build vom 2026-11-16, ohne die Server-Endpunkte für Cap Notes. Öffentlich wegen AGPL (Quellcode für Nutzer über das Netz).
