@@ -41,6 +41,10 @@ function createServerEnv() {
 			// Cap uses Resend for email sending, including sending login code emails
 			RESEND_API_KEY: z.string().optional(),
 			RESEND_FROM_DOMAIN: z.string().optional(),
+			RESEND_FROM_NAME: z
+				.string()
+				.optional()
+				.describe("Display name of the self-hosted sender auth@<domain>"),
 			CAP_INFRA_BILLING_EMAILS: boolString(false).describe(
 				"Sends the Cap Infra out of credit and failed auto top-up emails when set to 'true'",
 			),

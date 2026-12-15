@@ -89,6 +89,9 @@ export const sendEmail = async ({
 	}
 
 	const isCap = buildEnv.NEXT_PUBLIC_IS_CAP === "true";
+	const fromDomain = env.RESEND_FROM_DOMAIN?.trim();
+	const fromName = env.RESEND_FROM_NAME?.trim();
+	const selfHostedAddress = fromDomain ? `auth@${fromDomain}` : undefined;
 	if (marketing && !isCap) return;
 	const from = fromOverride
 		? fromOverride
@@ -96,9 +99,9 @@ export const sendEmail = async ({
 			? "Richie from Cap <richie@send.cap.so>"
 			: isCap
 				? "Cap Auth <no-reply@auth.cap.so>"
-				: env.RESEND_FROM_DOMAIN?.trim()
-					? `auth@${env.RESEND_FROM_DOMAIN.trim()}`
-					: undefined;
+				: selfHostedAddress && fromName
+					? `${fromName} <${selfHostedAddress}>`
+					: selfHostedAddress;
 	if (!from?.includes("@")) {
 		const reason = `${EMAIL_NOT_CONFIGURED_MESSAGE}: RESEND_FROM_DOMAIN is not set`;
 		warnEmailNotConfigured(reason);

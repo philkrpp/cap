@@ -82,6 +82,19 @@ describe("email config", () => {
 		},
 	);
 
+	it("adds RESEND_FROM_NAME to the self-hosted sender", async () => {
+		mocks.env.RESEND_API_KEY = "re_test";
+		mocks.env.RESEND_FROM_DOMAIN = "example.com";
+		mocks.env.RESEND_FROM_NAME = " Cap Agent ";
+		mocks.send.mockResolvedValue({ data: { id: "named" }, error: null });
+
+		await sendEmail(message);
+
+		expect(mocks.send.mock.calls[0]?.[0].from).toBe(
+			"Cap Agent <auth@example.com>",
+		);
+	});
+
 	it("uses the Cap Cloud sender when explicitly enabled", async () => {
 		mocks.build.NEXT_PUBLIC_IS_CAP = "true";
 		mocks.env.RESEND_API_KEY = "re_test";
