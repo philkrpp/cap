@@ -4807,10 +4807,9 @@ impl OverlayWindow {
         // wash.
         let shot = self.screenshot_aids(cx) && !scrolling;
         let drawing_shot = shot && matches!(self.drag, Some(AreaDrag::Draw { .. }));
-        let dim: Hsla = if recording_leaves_screen_clear(
-            self.recording_area,
-            crate::store::dim_outside_area(),
-        ) {
+        let clear =
+            recording_leaves_screen_clear(self.recording_area, crate::store::dim_outside_area());
+        let dim: Hsla = if clear {
             gpui::transparent_black()
         } else if scrolling {
             let fade = crate::scrolling_capture::picker_dim_progress();
