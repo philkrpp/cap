@@ -389,7 +389,7 @@ describe("cloud transcription", () => {
 		["AssemblyAI", "https://api.assemblyai.com"],
 		["an AssemblyAI region", "https://api.eu.assemblyai.com/"],
 	])(
-		"asks for plain speaker labels when ASSEMBLY_BASE_URL is %s",
+		"leaves speakers to the desktop app when ASSEMBLY_BASE_URL is %s",
 		async (_label, baseUrl) => {
 			signIn();
 			mocks.env.ASSEMBLY_BASE_URL = baseUrl;
@@ -398,9 +398,7 @@ describe("cloud transcription", () => {
 				status: "completed",
 				text: "Hallo",
 				language_code: "de",
-				words: [
-					{ text: "Hallo", start: 0, end: 400, confidence: 0.9, speaker: "A" },
-				],
+				words: [{ text: "Hallo", start: 0, end: 400, confidence: 0.9 }],
 			});
 			expect((await capabilities()).transcription).toBe(true);
 			const response = await transcribe(
@@ -414,11 +412,11 @@ describe("cloud transcription", () => {
 					startMs: 0,
 					endMs: 400,
 					confidence: 0.9,
-					speaker: "A",
+					speaker: null,
 				},
 			]);
 			const params = mocks.submit.mock.calls[0]?.[0] as Record<string, unknown>;
-			expect(params).toMatchObject({ speaker_labels: true });
+			expect(params).not.toHaveProperty("speaker_labels");
 			expect(params).not.toHaveProperty("cap_speaker_session");
 			expect(params).not.toHaveProperty("cap_speaker_seq");
 		},
