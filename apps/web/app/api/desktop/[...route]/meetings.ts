@@ -150,12 +150,7 @@ function isConfigured(feature: Feature, config: MeetingsAiConfig): boolean {
 	if (feature === "ask")
 		return config.askEnabled && meetingsAiConfigured("ask");
 	if (feature === "transcription") {
-		const env = serverEnv();
-		return (
-			config.transcriptionEnabled &&
-			Boolean(env.ASSEMBLY_API_KEY) &&
-			isCapSpeechService(env.ASSEMBLY_BASE_URL)
-		);
+		return config.transcriptionEnabled && Boolean(serverEnv().ASSEMBLY_API_KEY);
 	}
 	return (
 		config.notesEnabled &&
@@ -392,15 +387,20 @@ async function transcribeClip(
 	userId: string,
 ): Promise<TranscribeResult> {
 	const client = createAssemblyAIClient();
-	// Speaker labels that stay the same across a meeting's clips: the farm keeps
-	// one speaker state per session, namespaced by user so sessions never mix.
+	// Cap's speech service keeps one speaker state per session, namespaced by
+	// user so sessions never mix. AssemblyAI itself has no such fields: its
+	// letters start over with every clip, which the desktop app matches up.
 	const options = {
 		...getAssemblyAITranscriptionOptions(query.language),
 		...(query.speakers
 			? {
 					speaker_labels: true,
-					cap_speaker_session: `${userId}:${query.speakers.session}`,
-					cap_speaker_seq: query.speakers.seq,
+					...(isCapSpeechService(serverEnv().ASSEMBLY_BASE_URL)
+						? {
+								cap_speaker_session: `${userId}:${query.speakers.session}`,
+								cap_speaker_seq: query.speakers.seq,
+							}
+						: {}),
 				}
 			: {}),
 	} as ReturnType<typeof getAssemblyAITranscriptionOptions>;

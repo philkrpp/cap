@@ -367,21 +367,15 @@ describe("GET /capabilities", () => {
 	});
 });
 
-describe("cloud transcription only through Cap's speech service", () => {
+describe("cloud transcription", () => {
 	const capabilities = async () =>
 		(await (await call("/capabilities", { method: "GET" })).json()) as {
 			transcription: boolean;
 		};
 
-	it.each([
-		["unset", undefined],
-		["AssemblyAI", "https://api.assemblyai.com"],
-		["an AssemblyAI region", "https://api.eu.assemblyai.com/"],
-		["AssemblyAI with a trailing dot", "https://API.AssemblyAI.com./v2"],
-		["not a URL", "speech.example"],
-	])("is off when ASSEMBLY_BASE_URL is %s", async (_label, baseUrl) => {
+	it("is off without an AssemblyAI key", async () => {
 		signIn();
-		mocks.env.ASSEMBLY_BASE_URL = baseUrl;
+		mocks.env.ASSEMBLY_API_KEY = undefined;
 		expect((await capabilities()).transcription).toBe(false);
 		const response = await transcribe(wav(16_000));
 		expect(response.status).toBe(503);
@@ -389,6 +383,46 @@ describe("cloud transcription only through Cap's speech service", () => {
 		expect(mocks.upload).not.toHaveBeenCalled();
 		expect(mocks.submit).not.toHaveBeenCalled();
 	});
+
+	it.each([
+		["unset", undefined],
+		["AssemblyAI", "https://api.assemblyai.com"],
+		["an AssemblyAI region", "https://api.eu.assemblyai.com/"],
+	])(
+		"asks for plain speaker labels when ASSEMBLY_BASE_URL is %s",
+		async (_label, baseUrl) => {
+			signIn();
+			mocks.env.ASSEMBLY_BASE_URL = baseUrl;
+			mocks.submit.mockResolvedValue({
+				id: "tr_direct",
+				status: "completed",
+				text: "Hallo",
+				language_code: "de",
+				words: [
+					{ text: "Hallo", start: 0, end: 400, confidence: 0.9, speaker: "A" },
+				],
+			});
+			expect((await capabilities()).transcription).toBe(true);
+			const response = await transcribe(
+				wav(16_000),
+				"?session=doc_1:system&seq=4",
+			);
+			expect(response.status).toBe(200);
+			expect((await response.json()).words).toEqual([
+				{
+					text: "Hallo",
+					startMs: 0,
+					endMs: 400,
+					confidence: 0.9,
+					speaker: "A",
+				},
+			]);
+			const params = mocks.submit.mock.calls[0]?.[0] as Record<string, unknown>;
+			expect(params).toMatchObject({ speaker_labels: true });
+			expect(params).not.toHaveProperty("cap_speaker_session");
+			expect(params).not.toHaveProperty("cap_speaker_seq");
+		},
+	);
 
 	it("is on when ASSEMBLY_BASE_URL is Cap's own service", async () => {
 		signIn();
