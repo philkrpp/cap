@@ -24,5 +24,5 @@ Quelle: Chat 2026-12-15
 
 ## 2026-12-15 – Absendername per RESEND_FROM_NAME
 Entscheidung: Optionale Variable statt eines `sed`-Patches auf den gebauten Server-Dateien.
-Grund: Der Patch brach still, sobald Cap den Absender-Code änderte.
+Grund: Der Patch hing am genauen Wortlaut des gebauten Codes und fiel bei Upstream-Änderungen nur als Log-Warnung auf.
 Quelle: Chat 2026-12-15
