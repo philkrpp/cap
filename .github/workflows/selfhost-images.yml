@@ -4,13 +4,8 @@ on:
   push:
     branches:
       - selfhost
-    paths:
-      - "apps/web/**"
-      - "apps/media-server/**"
-      - "packages/**"
-      - "bun.lock"
-      - "package.json"
-      - ".github/workflows/selfhost-images.yml"
+    paths-ignore:
+      - "**/*.md"
   workflow_dispatch:
 
 permissions:
