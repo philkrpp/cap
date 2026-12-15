@@ -5,6 +5,13 @@
 - Branch `selfhost` = upstream release tag + our commits. `main` mirrors upstream; never commit there.
 - Update: `git fetch upstream --tags`, then `git merge <newest cap-v* tag>` into `selfhost`, run the touched web tests, push. `.github/workflows/selfhost-images.yml` builds amd64 images for GHCR; the job summary shows the digests to pin.
 - Our changes: Cap Notes cloud transcription works with AssemblyAI directly, and `RESEND_FROM_NAME` names the sender. Why: `DECISIONS.md`.
+- The Mac app is our own build too: `dimOutsideAreaWhileRecording` (General > Recording) keeps the screen clear around a recording area. Build with Bun on `PATH`:
+  1. `bash scripts/prepare-gpui-dependency.sh && node scripts/setup.js` (checks out `../zed-cap`)
+  2. `CARGO_PROFILE_RELEASE_DEBUG=0 CARGO_PROFILE_RELEASE_STRIP=none MACOSX_DEPLOYMENT_TARGET=12.3 ./scripts/build-desktop-binaries.sh aarch64-apple-darwin`
+  3. `CARGO_PROFILE_RELEASE_STRIP=none APPLE_SIGNING_IDENTITY="<Developer ID Application: …>" node scripts/bundle-gpui.mjs aarch64-apple-darwin --bundles app --config '{"bundle":{"createUpdaterArtifacts":false}}'`
+- Keep `STRIP=none` on macOS 27: stripping with Rust 1.88 yields proc-macro dylibs that dyld rejects, and the build fails with `can't find crate for thiserror_impl`.
+- Run the desktop tests with `DYLD_LIBRARY_PATH` pointing at `target/native-deps/Spacedrive.framework/Libraries` (through `CARGO_TARGET_AARCH64_APPLE_DARWIN_RUNNER="env DYLD_LIBRARY_PATH=…"`).
+- In-app updates must stay on "never": the updater installs the official build over ours.
 - This repository is public: no hostnames, infrastructure details or secrets. Deployment lives in the private infrastructure repository.
 
 ## Pre-Generation Invariants (read BEFORE writing any code)
