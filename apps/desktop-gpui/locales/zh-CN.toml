@@ -262,7 +262,7 @@ description = "当所选区域包含完整的刘海时，自动在新的屏幕�
 label = "在屏幕录制中绘制 MacBook 刘海"
 
 [settings.general.recording.dim_outside_area]
-description = "录制区域时，屏幕其余部分保持变暗。关闭后，仅用细边框标出区域。两者都不会出现在视频中。"
+description = "录制区域时，屏幕其余部分保持调暗。关闭后，仅用细边框标出区域。两者都不会出现在视频中。"
 label = "调暗录制区域周围的屏幕"
 
 [settings.general.recording.keep_drawings]

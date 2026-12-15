@@ -4723,6 +4723,7 @@ impl SettingsWindow {
                         this.settings.dim_outside_area = !this.settings.dim_outside_area;
                         let value = this.settings.dim_outside_area;
                         this.write_bool(store::DIM_OUTSIDE_AREA_KEY, value, cx);
+                        cx.defer(crate::app_windows::refresh_target_overlays);
                     },
                 )
                 .into_any_element(),
